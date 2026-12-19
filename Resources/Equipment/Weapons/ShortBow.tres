@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" format=3 uid="uid://bvjhsa5eb8e12"]
+
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="1_d7hwt"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="2_bailn"]
+[ext_resource type="Resource" uid="uid://t8lg52l7oln7" path="res://Resources/Actions/Shoot.tres" id="2_honyb"]
+[ext_resource type="Texture2D" uid="uid://da4k4we8plkv0" path="res://Assets/Sprites/Equipment/Bow.png" id="4_honyb"]
+[ext_resource type="Texture2D" uid="uid://ymufy1a5peo5" path="res://Assets/Sprites/Equipment/Icons/BowIcon.png" id="4_l7wss"]
+
+[resource]
+script = ExtResource("2_bailn")
+item_name = "Short Bow"
+attack_bonus = 2
+granted_actions = Array[ExtResource("1_d7hwt")]([ExtResource("2_honyb")])
+description = "It's a short bow"
+world_texture = ExtResource("4_honyb")
+ui_icon = ExtResource("4_l7wss")
+metadata/_custom_type_script = "uid://2vel21jb3hcp"

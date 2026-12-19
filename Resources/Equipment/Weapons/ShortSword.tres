@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentItem" format=3 uid="uid://c5twpekndgp2c"]
+
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="1_4kg4f"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="2_bw28p"]
+[ext_resource type="Texture2D" uid="uid://bq7iihiahio47" path="res://Assets/Sprites/Equipment/Icons/SwordIcon.png" id="3_4gaqs"]
+[ext_resource type="Texture2D" uid="uid://t7oee11igrkr" path="res://Assets/Sprites/Equipment/Sword.png" id="3_bw28p"]
+
+[resource]
+script = ExtResource("2_bw28p")
+item_name = "Short Sword"
+attack_bonus = 3
+description = "It's a short sword"
+world_texture = ExtResource("3_bw28p")
+ui_icon = ExtResource("3_4gaqs")
+metadata/_custom_type_script = "uid://2vel21jb3hcp"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MapPattern" format=3 uid="uid://dlowpdj1ywmwt"]
+
+[ext_resource type="Script" uid="uid://rdi4s7e1nyet" path="res://Scripts/Grid/MapPattern.gd" id="1_gkdyl"]
+
+[resource]
+script = ExtResource("1_gkdyl")
+pattern_name = "Marshlands"
+archetype = 2
+metadata/_custom_type_script = "uid://rdi4s7e1nyet"

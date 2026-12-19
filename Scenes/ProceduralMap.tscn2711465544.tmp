@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dxr5xwdkmct7p"]
+
+[ext_resource type="Script" uid="uid://3bppqthh4oy7" path="res://Scripts/Combat/CombatManager.gd" id="1_k5rr0"]
+[ext_resource type="Script" uid="uid://28y322iug0qm" path="res://Scripts/Grid/ProceduralMap.gd" id="1_upun5"]
+[ext_resource type="Texture2D" uid="uid://c3kik3u1lpi03" path="res://Assets/Sprites/tileset2.png" id="2_j6jbe"]
+[ext_resource type="Script" uid="uid://dj46a8ptdqj25" path="res://Scripts/Grid/GridControl.gd" id="4_i3hf4"]
+[ext_resource type="Script" uid="uid://bvd6ixoqd6xm8" path="res://Scripts/Visual/RangeHighlight.gd" id="5_fhbv2"]
+[ext_resource type="Script" uid="uid://c2bjqxp7elbd0" path="res://Scripts/Visual/StrategicCamera.gd" id="8_uagp3"]
+[ext_resource type="PackedScene" uid="uid://cu083tfap1g62" path="res://Scenes/ActionUI.tscn" id="9_41n1e"]
+[ext_resource type="Script" uid="uid://dflwaivwlnxid" path="res://Scripts/Visual/TerrainEdgeOverlay.gd" id="10_kc6mc"]
+[ext_resource type="Script" uid="uid://d0wg18wumkedv" path="res://Scripts/Visual/TerrainEdgeStyle.gd" id="11_2pjsy"]
+[ext_resource type="Texture2D" uid="uid://5aog8llv7vsh" path="res://Assets/Sprites/TileDecals/GrassOverflow_center2.png" id="12_fdwm2"]
+[ext_resource type="Texture2D" uid="uid://cd8hgvlugttcg" path="res://Assets/Sprites/TileDecals/GrassOverflow_right.png" id="13_jowmn"]
+[ext_resource type="Texture2D" uid="uid://b5d516a1vf572" path="res://Assets/Sprites/TileDecals/GrassOverflow_left.png" id="14_m05m8"]
+[ext_resource type="Script" uid="uid://bvaf4w4m5neca" path="res://Scripts/Visual/Trees/TreeGenerator.gd" id="15_bjyq0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xicox"]
+texture = ExtResource("2_j6jbe")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/custom_data_3 = true
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+1:1/0/custom_data_1 = 3
+1:1/0/custom_data_2 = 3
+0:1/0 = 0
+0:1/0/custom_data_2 = 3
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+0:0/0/custom_data_1 = 1
+0:2/0 = 0
+0:2/0/custom_data_1 = 2
+0:2/0/custom_data_2 = 1
+0:3/0 = 0
+0:3/0/custom_data_0 = true
+0:3/0/custom_data_1 = 1
+0:3/0/custom_data_2 = 1
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+2:0/0/custom_data_1 = 1
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+3:0/0/custom_data_1 = 1
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+4:0/0/custom_data_1 = 1
+
+[sub_resource type="TileSet" id="TileSet_epypp"]
+tile_shape = 3
+tile_offset_axis = 1
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "walkable"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "movement_cost"
+custom_data_layer_1/type = 2
+custom_data_layer_2/name = "terrain_type"
+custom_data_layer_2/type = 2
+custom_data_layer_3/name = "tree_stump"
+custom_data_layer_3/type = 1
+sources/0 = SubResource("TileSetAtlasSource_xicox")
+
+[sub_resource type="Resource" id="Resource_vslot"]
+script = ExtResource("11_2pjsy")
+allow_overflow = true
+priority = 10
+allowed_target_terrain_ids = Array[int]([1])
+decal_none = ExtResource("12_fdwm2")
+decal_connect_left = ExtResource("13_jowmn")
+decal_connect_right = ExtResource("14_m05m8")
+decal_connect_both = ExtResource("12_fdwm2")
+metadata/_custom_type_script = "uid://d0wg18wumkedv"
+
+[sub_resource type="Resource" id="Resource_q4yjo"]
+script = ExtResource("11_2pjsy")
+style_id = 1
+metadata/_custom_type_script = "uid://d0wg18wumkedv"
+
+[node name="BattleScreen" type="Node2D" unique_id=2088013513]
+script = ExtResource("1_upun5")
+generation_seed = 2847
+
+[node name="CombatManager" type="Node2D" parent="." unique_id=235862053 node_paths=PackedStringArray("grid_controller", "action_ui") groups=["combat_manager"]]
+script = ExtResource("1_k5rr0")
+grid_controller = NodePath("../TileMapLayer")
+action_ui = NodePath("../ActionUI")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1298951148]
+texture_filter = 3
+position = Vector2(39, 18)
+tile_set = SubResource("TileSet_epypp")
+script = ExtResource("4_i3hf4")
+
+[node name="SelectionHighlight" type="Line2D" parent="TileMapLayer" unique_id=520656712]
+z_index = 3
+z_as_relative = false
+points = PackedVector2Array(142, 274)
+width = 2.0
+
+[node name="RangeHighlight" type="Node2D" parent="TileMapLayer" unique_id=16334619]
+z_index = 3
+z_as_relative = false
+script = ExtResource("5_fhbv2")
+fill_color = Color(0.5019608, 0.5019608, 0.5019608, 0.1254902)
+line_color = Color(0.7882353, 0.8, 0.8156863, 0.2509804)
+
+[node name="UnitsContainer" type="Node2D" parent="TileMapLayer" unique_id=352165499]
+
+[node name="EnemyGroup" type="Node2D" parent="TileMapLayer/UnitsContainer" unique_id=1784753763]
+
+[node name="PlayerGroup" type="Node2D" parent="TileMapLayer/UnitsContainer" unique_id=1659406574]
+
+[node name="GameUI" type="CanvasLayer" parent="." unique_id=1720652031]
+
+[node name="EndTurnButton" type="Button" parent="GameUI" unique_id=1072459255]
+offset_left = 998.0
+offset_top = 555.0
+offset_right = 1089.0
+offset_bottom = 607.0
+text = "End Turn"
+
+[node name="StrategicCamera" type="Camera2D" parent="." unique_id=1520873985]
+script = ExtResource("8_uagp3")
+
+[node name="ActionUI" parent="." unique_id=521822244 instance=ExtResource("9_41n1e")]
+
+[node name="TerrainEdgeOverlay" type="Node2D" parent="." unique_id=1293912279 node_paths=PackedStringArray("hex_grid")]
+z_index = 1
+z_as_relative = false
+script = ExtResource("10_kc6mc")
+hex_grid = NodePath("../TileMapLayer")
+edge_styles = Array[ExtResource("11_2pjsy")]([SubResource("Resource_vslot"), SubResource("Resource_q4yjo")])
+
+[node name="TreeGenerator" type="Node2D" parent="." unique_id=1174832291]
+script = ExtResource("15_bjyq0")
+use_stump_custom_data = true
+origin_tree_position = Vector2(55.5, -30)
+
+[connection signal="pressed" from="GameUI/EndTurnButton" to="CombatManager" method="_on_end_turn_button_pressed"]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MapPattern" format=3 uid="uid://dwm00vn4ba4n8"]
+
+[ext_resource type="Script" uid="uid://rdi4s7e1nyet" path="res://Scripts/Grid/MapPattern.gd" id="1_rwvqc"]
+
+[resource]
+script = ExtResource("1_rwvqc")
+pattern_name = "Major Basin"
+archetype = 3
+metadata/_custom_type_script = "uid://rdi4s7e1nyet"

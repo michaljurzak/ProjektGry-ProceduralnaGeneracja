@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cynu1ddxfpgrf"]
+
+[ext_resource type="PackedScene" uid="uid://bh47p2a18odln" path="res://Scenes/Units/Unit.tscn" id="1_pxia1"]
+[ext_resource type="Resource" uid="uid://s84br6urxysy" path="res://Resources/Stats/HeroStats.tres" id="2_5i4yw"]
+[ext_resource type="Resource" uid="uid://6ec56kvdqxkw" path="res://Resources/Equipment/Armor/Kettlehat.tres" id="3_8bl5f"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="3_r0s5i"]
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="3_r7ldc"]
+[ext_resource type="Resource" uid="uid://c4xr440f5jf53" path="res://Resources/Actions/BasicMeleeStrike.tres" id="4_5nqty"]
+[ext_resource type="Resource" uid="uid://c5twpekndgp2c" path="res://Resources/Equipment/Weapons/ShortSword.tres" id="4_ledk6"]
+[ext_resource type="Resource" uid="uid://dxyl1s4ttpscv" path="res://Resources/Equipment/Armor/ChainmailWithPlates.tres" id="4_y06mb"]
+[ext_resource type="Texture2D" uid="uid://c33os5si47pyh" path="res://Assets/Sprites/HumanUnitTemplate.png" id="5_5nqty"]
+[ext_resource type="Script" uid="uid://cbg5frryksanw" path="res://Scripts/Units/Actions/ParryAction.gd" id="5_eubsd"]
+[ext_resource type="Resource" uid="uid://uvtbobqp45ox" path="res://Resources/Equipment/Armor/PlateLegs.tres" id="5_hseu8"]
+[ext_resource type="Resource" uid="uid://bvjhsa5eb8e12" path="res://Resources/Equipment/Weapons/ShortBow.tres" id="5_ledk6"]
+
+[sub_resource type="Resource" id="Resource_t8my3"]
+script = ExtResource("5_eubsd")
+display_name = "Parry"
+metadata/_custom_type_script = "uid://cbg5frryksanw"
+
+[node name="Hero" unique_id=500218345 instance=ExtResource("1_pxia1")]
+
+[node name="CharacterBody2D" parent="." index="0" unique_id=175712338]
+stats = ExtResource("2_5i4yw")
+starting_head = ExtResource("3_8bl5f")
+starting_torso = ExtResource("4_y06mb")
+starting_legs = ExtResource("5_hseu8")
+starting_weapons = Array[ExtResource("3_r0s5i")]([ExtResource("4_ledk6"), ExtResource("5_ledk6")])
+actions = Array[ExtResource("3_r7ldc")]([ExtResource("4_5nqty"), SubResource("Resource_t8my3")])
+
+[node name="Sprite2D" parent="CharacterBody2D" index="0" unique_id=1984262764]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_5nqty")
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=791935473]
+position = Vector2(-1, 1)
+scale = Vector2(1, 1.0400002)

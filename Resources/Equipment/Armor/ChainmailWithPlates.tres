@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" format=3 uid="uid://dxyl1s4ttpscv"]
+
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="1_g62nj"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="2_i3683"]
+[ext_resource type="Texture2D" uid="uid://2congty1ku3d" path="res://Assets/Sprites/Equipment/ChainMailAndPlates.png" id="3_i3683"]
+
+[resource]
+script = ExtResource("2_i3683")
+item_name = "Chainmail with Plates"
+equipment_type = 1
+defense_bonus = 4
+world_texture = ExtResource("3_i3683")
+metadata/_custom_type_script = "uid://2vel21jb3hcp"

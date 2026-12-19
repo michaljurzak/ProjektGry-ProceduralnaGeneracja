@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://oekk75ss2p8u"]
+
+[ext_resource type="Script" uid="uid://0caqhtwqe72w" path="res://Scripts/Units/UnitStats.gd" id="1_2m2um"]
+
+[resource]
+script = ExtResource("1_2m2um")
+display_name = "Ghoul"
+max_health = 10
+movement_points = 3
+initiative = 20
+metadata/_custom_type_script = "uid://0caqhtwqe72w"

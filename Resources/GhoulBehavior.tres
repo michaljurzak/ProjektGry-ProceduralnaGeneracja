@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PursuitBehavior" format=3 uid="uid://dih5x0oovsx1o"]
+
+[ext_resource type="Script" uid="uid://b4m13u00sl6v1" path="res://Scripts/Units/Behavior/PursuitBehavior.gd" id="1_j48s0"]
+
+[resource]
+script = ExtResource("1_j48s0")
+metadata/_custom_type_script = "uid://b4m13u00sl6v1"

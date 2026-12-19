@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ParryAction" format=3 uid="uid://b77lkmb00qd8a"]
+
+[ext_resource type="Script" uid="uid://cbg5frryksanw" path="res://Scripts/Units/Actions/ParryAction.gd" id="1_7ddt0"]
+[ext_resource type="Texture2D" uid="uid://ql3vt3p87qcb" path="res://Assets/Sprites/ActionIcons/ParryIcon.png" id="2_pqnte"]
+
+[resource]
+script = ExtResource("1_7ddt0")
+display_name = "Parry"
+ui_icon = ExtResource("2_pqnte")
+metadata/_custom_type_script = "uid://cbg5frryksanw"

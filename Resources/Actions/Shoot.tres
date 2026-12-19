@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RangedStrike" format=3 uid="uid://t8lg52l7oln7"]
+
+[ext_resource type="Script" uid="uid://b2ap3bmjweysu" path="res://Scripts/Units/Actions/RangedStrike.gd" id="1_v48vs"]
+[ext_resource type="Texture2D" uid="uid://cyp8vnahsqehg" path="res://Assets/Sprites/ActionIcons/ShootBowIcon.png" id="2_uokd5"]
+
+[resource]
+script = ExtResource("1_v48vs")
+base_damage = 1
+display_name = "Shoot bow"
+range_in_cells = 6
+ui_icon = ExtResource("2_uokd5")
+metadata/_custom_type_script = "uid://b2ap3bmjweysu"

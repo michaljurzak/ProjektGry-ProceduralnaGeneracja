@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" format=3 uid="uid://6ec56kvdqxkw"]
+
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="1_hb1ov"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="2_vcb1c"]
+[ext_resource type="Texture2D" uid="uid://dafcmpt8x8t1c" path="res://Assets/Sprites/Equipment/SimpleKettleHat.png" id="3_vcb1c"]
+
+[resource]
+script = ExtResource("2_vcb1c")
+item_name = "Kettle Hat"
+equipment_type = 0
+defense_bonus = 2
+world_texture = ExtResource("3_vcb1c")
+metadata/_custom_type_script = "uid://2vel21jb3hcp"

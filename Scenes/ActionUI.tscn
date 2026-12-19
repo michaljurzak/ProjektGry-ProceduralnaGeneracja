@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cu083tfap1g62"]
+
+[ext_resource type="Script" uid="uid://bxx6p26kq0t57" path="res://Scripts/Visual/ActionUI.gd" id="1_wampy"]
+
+[node name="ActionUI" type="CanvasLayer" unique_id=521822244]
+script = ExtResource("1_wampy")
+
+[node name="ActionButtonContainer" type="HBoxContainer" parent="." unique_id=528336106]
+offset_left = 112.0
+offset_top = 501.0
+offset_right = 916.0
+offset_bottom = 614.0
+
+[node name="UnitInfoPanel" type="PanelContainer" parent="." unique_id=1493127804]
+offset_right = 177.0
+offset_bottom = 81.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UnitInfoPanel" unique_id=1979534532]
+layout_mode = 2
+
+[node name="UnitNameLabel" type="Label" parent="UnitInfoPanel/VBoxContainer" unique_id=175607152]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="UnitInfoPanel/VBoxContainer" unique_id=1040106609]
+layout_mode = 2
+
+[node name="HPBar" type="ProgressBar" parent="UnitInfoPanel/VBoxContainer" unique_id=1479314391]
+layout_mode = 2
+
+[node name="EquipmentIcons" type="HBoxContainer" parent="UnitInfoPanel/VBoxContainer" unique_id=1129148308]
+layout_mode = 2

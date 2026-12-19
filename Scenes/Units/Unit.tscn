@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bh47p2a18odln"]
+
+[ext_resource type="Script" uid="uid://btcec41qhedby" path="res://Scripts/Units/Unit.gd" id="1_ypl2c"]
+[ext_resource type="Texture2D" uid="uid://bwlyjw7c6k0qq" path="res://Assets/Sprites/unitplaceholder.png" id="2_lqx2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edcla"]
+size = Vector2(13, 29)
+
+[node name="Unit" type="Node2D" unique_id=500218345]
+z_index = 2
+z_as_relative = false
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=175712338]
+script = ExtResource("1_ypl2c")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1984262764]
+texture = ExtResource("2_lqx2h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=153764279]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=791935473]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_edcla")
+
+[node name="EquipmentVisuals" type="Node2D" parent="CharacterBody2D" unique_id=2029987365]
+
+[node name="Legs" type="Sprite2D" parent="CharacterBody2D/EquipmentVisuals" unique_id=15830574]
+z_index = 1
+
+[node name="Torso" type="Sprite2D" parent="CharacterBody2D/EquipmentVisuals" unique_id=1877357093]
+z_index = 2
+
+[node name="Head" type="Sprite2D" parent="CharacterBody2D/EquipmentVisuals" unique_id=1672130465]
+z_index = 3
+
+[node name="Weapon" type="Sprite2D" parent="CharacterBody2D/EquipmentVisuals" unique_id=848838010]
+z_index = 4

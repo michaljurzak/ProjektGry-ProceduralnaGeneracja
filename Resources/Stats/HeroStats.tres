@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://s84br6urxysy"]
+
+[ext_resource type="Script" uid="uid://0caqhtwqe72w" path="res://Scripts/Units/UnitStats.gd" id="1_wmq73"]
+
+[resource]
+script = ExtResource("1_wmq73")
+display_name = "Mercenary"
+movement_points = 4
+agility = 5
+metadata/_custom_type_script = "uid://0caqhtwqe72w"

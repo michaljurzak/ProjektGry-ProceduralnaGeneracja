@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MapPattern" format=3 uid="uid://venqgqpnnr85"]
+
+[ext_resource type="Script" uid="uid://rdi4s7e1nyet" path="res://Scripts/Grid/MapPattern.gd" id="1_obgu6"]
+
+[resource]
+script = ExtResource("1_obgu6")
+pattern_name = "Sunken Ring"
+archetype = 5
+metadata/_custom_type_script = "uid://rdi4s7e1nyet"

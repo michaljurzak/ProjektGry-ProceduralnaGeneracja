@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MapPattern" format=3 uid="uid://dgtd6qn4tahcj"]
+
+[ext_resource type="Script" uid="uid://rdi4s7e1nyet" path="res://Scripts/Grid/MapPattern.gd" id="1_qo0nu"]
+
+[resource]
+script = ExtResource("1_qo0nu")
+pattern_name = "River Divide"
+archetype = 4
+metadata/_custom_type_script = "uid://rdi4s7e1nyet"

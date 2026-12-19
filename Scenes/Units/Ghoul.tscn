@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bh2wov8f8g51o"]
+
+[ext_resource type="PackedScene" uid="uid://bh47p2a18odln" path="res://Scenes/Units/Unit.tscn" id="1_2meso"]
+[ext_resource type="Texture2D" uid="uid://bklfbnehnxsnx" path="res://Assets/Sprites/ghoulplaceholder.png" id="2_4513r"]
+[ext_resource type="Resource" uid="uid://oekk75ss2p8u" path="res://Resources/Stats/GhoulStats.tres" id="2_p7cpv"]
+[ext_resource type="Resource" uid="uid://dih5x0oovsx1o" path="res://Resources/GhoulBehavior.tres" id="3_34a2g"]
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="4_2ouff"]
+[ext_resource type="Resource" uid="uid://c4xr440f5jf53" path="res://Resources/Actions/BasicMeleeStrike.tres" id="5_y1sap"]
+
+[node name="Ghoul" unique_id=500218345 instance=ExtResource("1_2meso")]
+
+[node name="CharacterBody2D" parent="." index="0" unique_id=175712338]
+faction = 1
+stats = ExtResource("2_p7cpv")
+behavior = ExtResource("3_34a2g")
+actions = Array[ExtResource("4_2ouff")]([ExtResource("5_y1sap")])
+
+[node name="Sprite2D" parent="CharacterBody2D" index="0" unique_id=1984262764]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_4513r")

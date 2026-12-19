@@ -1,0 +1,209 @@
+[gd_scene format=4 uid="uid://cjnk76cqf7xt2"]
+
+[ext_resource type="Texture2D" uid="uid://bmni1gpfgamao" path="res://Assets/Sprites/tileset1.png" id="1_etk83"]
+[ext_resource type="Script" uid="uid://dj46a8ptdqj25" path="res://Scripts/Grid/GridControl.gd" id="2_qumfl"]
+[ext_resource type="Texture2D" uid="uid://c3kik3u1lpi03" path="res://Assets/Sprites/tileset2.png" id="2_ws1hi"]
+[ext_resource type="Script" uid="uid://bvd6ixoqd6xm8" path="res://Scripts/Visual/RangeHighlight.gd" id="4_qumfl"]
+[ext_resource type="PackedScene" uid="uid://bh2wov8f8g51o" path="res://Scenes/Units/Ghoul.tscn" id="5_5t7yc"]
+[ext_resource type="PackedScene" uid="uid://cynu1ddxfpgrf" path="res://Scenes/Units/Hero.tscn" id="5_00287"]
+[ext_resource type="Script" uid="uid://3bppqthh4oy7" path="res://Scripts/Combat/CombatManager.gd" id="5_r08cw"]
+[ext_resource type="Script" uid="uid://c2bjqxp7elbd0" path="res://Scripts/Visual/StrategicCamera.gd" id="6_00287"]
+[ext_resource type="PackedScene" uid="uid://cu083tfap1g62" path="res://Scenes/ActionUI.tscn" id="7_ngcqm"]
+[ext_resource type="Script" uid="uid://dflwaivwlnxid" path="res://Scripts/Visual/TerrainEdgeOverlay.gd" id="10_xicox"]
+[ext_resource type="Script" uid="uid://d0wg18wumkedv" path="res://Scripts/Visual/TerrainEdgeStyle.gd" id="11_bjq7f"]
+[ext_resource type="Texture2D" uid="uid://b5d516a1vf572" path="res://Assets/Sprites/TileDecals/GrassOverflow_left.png" id="13_q4yjo"]
+[ext_resource type="Texture2D" uid="uid://cd8hgvlugttcg" path="res://Assets/Sprites/TileDecals/GrassOverflow_right.png" id="14_jdjsr"]
+[ext_resource type="Texture2D" uid="uid://5aog8llv7vsh" path="res://Assets/Sprites/TileDecals/GrassOverflow_center2.png" id="15_ejakq"]
+[ext_resource type="Script" uid="uid://bvaf4w4m5neca" path="res://Scripts/Visual/Trees/TreeGenerator.gd" id="16_jdjsr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xicox"]
+texture = ExtResource("2_ws1hi")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/custom_data_3 = true
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+1:1/0/custom_data_1 = 2
+1:1/0/custom_data_2 = 1
+0:1/0 = 0
+0:1/0/custom_data_2 = 3
+2:0/0 = 0
+2:0/0/custom_data_2 = 3
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+0:0/0/custom_data_1 = 1
+2:1/0 = 0
+2:1/0/custom_data_1 = 2
+2:1/0/custom_data_2 = 1
+3:1/0 = 0
+3:1/0/custom_data_1 = 2
+3:1/0/custom_data_2 = 1
+4:1/0 = 0
+4:1/0/custom_data_1 = 2
+4:1/0/custom_data_2 = 1
+5:1/0 = 0
+5:1/0/custom_data_1 = 2
+5:1/0/custom_data_2 = 1
+6:1/0 = 0
+6:1/0/custom_data_1 = 2
+6:1/0/custom_data_2 = 1
+7:1/0 = 0
+7:1/0/custom_data_1 = 2
+7:1/0/custom_data_2 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
+texture = ExtResource("1_etk83")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+0:0/0/custom_data_1 = 1
+1:0/0 = 0
+1:0/0/custom_data_0 = true
+1:0/0/custom_data_1 = 1
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+2:0/0/custom_data_1 = 1
+0:1/0 = 0
+0:1/0/custom_data_0 = true
+0:1/0/custom_data_1 = 1
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+1:1/0/custom_data_1 = 1
+2:1/0 = 0
+2:1/0/custom_data_0 = true
+2:1/0/custom_data_1 = 1
+0:2/0 = 0
+0:2/0/custom_data_0 = true
+0:2/0/custom_data_1 = 1
+1:2/0 = 0
+1:2/0/custom_data_0 = true
+1:2/0/custom_data_1 = 1
+2:2/0 = 0
+2:2/0/custom_data_0 = true
+2:2/0/custom_data_1 = 1
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_epypp"]
+tile_shape = 3
+tile_offset_axis = 1
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "walkable"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "movement_cost"
+custom_data_layer_1/type = 2
+custom_data_layer_2/name = "terrain_type"
+custom_data_layer_2/type = 2
+custom_data_layer_3/name = "tree_stump"
+custom_data_layer_3/type = 1
+sources/1 = SubResource("TileSetAtlasSource_0e48y")
+sources/0 = SubResource("TileSetAtlasSource_xicox")
+
+[sub_resource type="Resource" id="Resource_vslot"]
+script = ExtResource("11_bjq7f")
+allow_overflow = true
+priority = 10
+allowed_target_terrain_ids = Array[int]([1])
+decal_none = ExtResource("15_ejakq")
+decal_connect_left = ExtResource("14_jdjsr")
+decal_connect_right = ExtResource("13_q4yjo")
+decal_connect_both = ExtResource("15_ejakq")
+metadata/_custom_type_script = "uid://d0wg18wumkedv"
+
+[sub_resource type="Resource" id="Resource_q4yjo"]
+script = ExtResource("11_bjq7f")
+style_id = 1
+metadata/_custom_type_script = "uid://d0wg18wumkedv"
+
+[node name="BattleScreen" type="Node2D" unique_id=2088013513]
+
+[node name="CombatManager" type="Node2D" parent="." unique_id=235862053 node_paths=PackedStringArray("grid_controller", "action_ui") groups=["combat_manager"]]
+script = ExtResource("5_r08cw")
+grid_controller = NodePath("../TileMapLayer")
+action_ui = NodePath("../ActionUI")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1298951148]
+texture_filter = 3
+position = Vector2(39, 18)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAACAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAABAAEAAAAEAAIAAAAAAAEAAAAFAAIAAAAAAAEAAAAEAAEAAAABAAEAAAAEAAAAAAAAAAAAAAADAAIAAAAAAAEAAAACAAIAAAABAAEAAAAAAAIAAAAAAAAAAAADAP//AAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAABAAEAAAACAP//AAAAAAAAAAAEAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAABAP7/AAAAAAAAAAADAP7/AAAAAAAAAAD/////AAAAAAAAAAACAP7/AAAAAAAAAAABAAIAAAAAAAAAAAD//wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wEAAAAAAAAAAAAFAAEAAAAAAAEAAAACAAMAAAABAAEAAAAEAAMAAAAAAAEAAAADAAMAAAAAAAEAAAACAAQAAAAAAAEAAAABAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAMAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAAFAP7/AAAAAAAAAAD9////AAAAAAAAAAAGAAAAAAABAAEAAAAGAAEAAAAAAAEAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAEAAAAFAAMAAAABAAEAAAAEAAQAAAABAAEAAAAGAP//AAAAAAAAAAADAAQAAAABAAEAAAABAAQAAAAAAAEAAAACAAYAAAAAAAEAAAABAAYAAAAAAAEAAAACAAcAAAABAAEAAAADAAUAAAABAAEAAAAHAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAEAAAAAAAEAAAAKAAEAAAAAAAEAAAALAAEAAAAAAAEAAAAMAAIAAAABAAEAAAANAAEAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAALAAUAAAABAAAAAAAKAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAJAAIAAAABAAEAAAAKAAIAAAAAAAEAAAALAAIAAAABAAEAAAAMAAMAAAABAAEAAAAMAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAEAAUAAAABAAEAAAAGAAQAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAABAAEAAAAJAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAMAAAABAAEAAAABAAUAAAAAAAEAAAABAAcAAAABAAEAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAUAAAAAAAEAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAYAAAABAAEAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAABAAAAAAAFAAoAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAAAAAABAAEAAAAHAAEAAAAAAAEAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAEAAAAIAAUAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAAAAAAAAAEAAAAJAAQAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAAAAAAAAAEAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAAAAAAAAAEAAAAMAAEAAAAAAAEAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAABAAEAAAANAAAAAAAAAAEAAAANAAYAAAAAAAAAAAANAAcAAAABAAEAAAANAAgAAAABAAEAAAANAAkAAAABAAEAAAAOAAAAAAAAAAEAAAAOAAEAAAAAAAEAAAAOAAYAAAAAAAAAAAAOAAcAAAABAAEAAAAOAAgAAAABAAEAAAAOAAkAAAAAAAEAAAAOAAoAAAAAAAEAAAAPAAAAAAAAAAEAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAABAAEAAAAPAAgAAAAAAAEAAAAPAAkAAAAAAAEAAAAPAAoAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAGAAEAAAAGAAsAAAAAAAAAAAAGAAwAAAAHAAEAAAAHAAsAAAAAAAAAAAAHAAwAAAACAAEAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAABAA0AAAAAAAAAAAABAA4AAAAAAAAAAAABAA8AAAAAAAAAAAACAA0AAAAAAAAAAAACAA4AAAAAAAAAAAACAA8AAAAAAAAAAAADAA0AAAAAAAAAAAADAA4AAAAAAAAAAAADAA8AAAAAAAAAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAEAA8AAAAAAAAAAAAFAA0AAAAFAAEAAAAFAA4AAAAAAAAAAAAFAA8AAAAAAAAAAAAGAA0AAAABAAEAAAAGAA4AAAAEAAEAAAAGAA8AAAAAAAAAAAAHAA0AAAADAAEAAAAHAA4AAAAAAAAAAAAHAA8AAAAAAAAAAAAIAA0AAAAAAAAAAAAIAA4AAAAAAAAAAAAIAA8AAAAAAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAJAA8AAAAAAAAAAAAKAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAAKAA8AAAAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAALAA8AAAAAAAAAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAAMAA8AAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAAAAAAAAAANAA8AAAABAAEAAAAOAAsAAAABAAEAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAOAA8AAAABAAEAAAAPAAsAAAABAAEAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAAAAAAAAAAPAA8AAAABAAEAAAAQAAAAAAAAAAEAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAABAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAAAAEAAAAQAAsAAAABAAEAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAAQAA4AAAAAAAAAAAAQAA8AAAABAAEAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAABAAEAAAARAAkAAAABAAEAAAARAAoAAAABAAEAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAARAA4AAAAAAAAAAAARAA8AAAABAAEAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAASAA0AAAAAAAAAAAASAA4AAAAAAAAAAAASAA8AAAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAIAAAAAAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAABAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAATAA0AAAAAAAAAAAATAA4AAAAAAAAAAAATAA8AAAAAAAAAAAAPAP//AAAAAAEAAAAQAP//AAAAAAEAAAARAP//AAAAAAEAAAASAP//AAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD+/wcAAAAAAAEAAAD//wUAAAAAAAEAAAAMAAoAAAABAAEAAAAMAAsAAAAAAAAAAAANAAoAAAABAAEAAAANAAsAAAAAAAAAAAD7/woAAAAAAAAAAAD7/wsAAAAAAAAAAAD7/wwAAAAAAAAAAAD7/w0AAAAAAAAAAAD7/w4AAAAAAAAAAAD8/woAAAAAAAAAAAD8/wsAAAAAAAAAAAD8/wwAAAAAAAAAAAD8/w0AAAAAAAAAAAD8/w4AAAAAAAAAAAD9/woAAAAAAAAAAAD9/wsAAAABAAEAAAD9/wwAAAABAAEAAAD9/w0AAAAAAAAAAAD9/w4AAAAAAAAAAAD+/woAAAAAAAAAAAD+/wsAAAABAAEAAAD+/wwAAAAAAAAAAAD+/w0AAAABAAEAAAD+/w4AAAAAAAAAAAD//woAAAAAAAAAAAD//wsAAAABAAEAAAD//wwAAAABAAEAAAD//w0AAAAAAAAAAAD//w4AAAAAAAAAAAD9/wkAAAAAAAAAAAD+/wkAAAAAAAAAAAD//wkAAAAAAAAAAAD8/w8AAAAAAAAAAAD9/w8AAAAAAAAAAAD+/w8AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_epypp")
+script = ExtResource("2_qumfl")
+
+[node name="SelectionHighlight" type="Line2D" parent="TileMapLayer" unique_id=520656712]
+z_index = 3
+z_as_relative = false
+points = PackedVector2Array(142, 274)
+width = 2.0
+
+[node name="RangeHighlight" type="Node2D" parent="TileMapLayer" unique_id=16334619]
+z_index = 3
+z_as_relative = false
+script = ExtResource("4_qumfl")
+fill_color = Color(0.5019608, 0.5019608, 0.5019608, 0.1254902)
+line_color = Color(0.7882353, 0.8, 0.8156863, 0.2509804)
+
+[node name="UnitsContainer" type="Node2D" parent="TileMapLayer" unique_id=352165499]
+
+[node name="EnemyGroup" type="Node2D" parent="TileMapLayer/UnitsContainer" unique_id=1784753763]
+
+[node name="Ghoul2" parent="TileMapLayer/UnitsContainer/EnemyGroup" unique_id=500218345 instance=ExtResource("5_5t7yc")]
+z_index = 0
+z_as_relative = true
+position = Vector2(402, 78)
+
+[node name="Ghoul" parent="TileMapLayer/UnitsContainer/EnemyGroup" unique_id=1724753159 instance=ExtResource("5_5t7yc")]
+z_index = 0
+z_as_relative = true
+position = Vector2(425, 126)
+
+[node name="PlayerGroup" type="Node2D" parent="TileMapLayer/UnitsContainer" unique_id=1659406574]
+
+[node name="Hero2" parent="TileMapLayer/UnitsContainer/PlayerGroup" unique_id=1596880645 instance=ExtResource("5_00287")]
+z_index = 0
+z_as_relative = true
+position = Vector2(162, 175)
+
+[node name="Hero" parent="TileMapLayer/UnitsContainer/PlayerGroup" unique_id=2042722241 instance=ExtResource("5_00287")]
+z_index = 0
+z_as_relative = true
+position = Vector2(257, 302)
+
+[node name="GameUI" type="CanvasLayer" parent="." unique_id=1720652031]
+
+[node name="EndTurnButton" type="Button" parent="GameUI" unique_id=1072459255]
+offset_left = 998.0
+offset_top = 555.0
+offset_right = 1089.0
+offset_bottom = 607.0
+text = "End Turn"
+
+[node name="StrategicCamera" type="Camera2D" parent="." unique_id=1520873985]
+script = ExtResource("6_00287")
+
+[node name="ActionUI" parent="." unique_id=521822244 instance=ExtResource("7_ngcqm")]
+
+[node name="TerrainEdgeOverlay" type="Node2D" parent="." unique_id=1293912279 node_paths=PackedStringArray("hex_grid")]
+z_index = 1
+z_as_relative = false
+script = ExtResource("10_xicox")
+hex_grid = NodePath("../TileMapLayer")
+edge_styles = Array[ExtResource("11_bjq7f")]([SubResource("Resource_vslot"), SubResource("Resource_q4yjo")])
+
+[node name="TreeGenerator" type="Node2D" parent="." unique_id=1174832291]
+script = ExtResource("16_jdjsr")
+tile_map_path = null
+stump_cells = null
+use_stump_custom_data = true
+stump_custom_data_name = null
+stump_custom_data_value = null
+tree_texture = null
+origin_tree_position = Vector2(55.5, -30)
+tree_scale = null
+tree_z_index = null
+sway_amplitude_min = null
+sway_amplitude_max = null
+sway_speed_min = null
+sway_speed_max = null
+
+[connection signal="pressed" from="GameUI/EndTurnButton" to="CombatManager" method="_on_end_turn_button_pressed"]

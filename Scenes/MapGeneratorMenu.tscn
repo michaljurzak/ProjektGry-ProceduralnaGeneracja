@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://nqyrxrkw84hj"]
+
+[ext_resource type="Script" uid="uid://dopyrep1ub6gw" path="res://Scripts/Visual/MapGeneratorMenu.gd" id="1_w2a2m"]
+
+[node name="MapGeneratorMenu" type="CanvasLayer" unique_id=1926006044]
+script = ExtResource("1_w2a2m")
+
+[node name="ToggleButton" type="Button" parent="." unique_id=370793529]
+offset_left = 1018.0
+offset_top = 25.0
+offset_right = 1109.0
+offset_bottom = 56.0
+toggle_mode = true
+text = "Map Menu"
+
+[node name="MenuPanel" type="PanelContainer" parent="." unique_id=707500285]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.5
+offset_top = -273.5
+offset_right = 365.5
+offset_bottom = 273.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPanel" unique_id=981253767]
+layout_mode = 2
+
+[node name="Seed" type="Label" parent="MenuPanel/VBoxContainer" unique_id=725578054]
+layout_mode = 2
+text = "Seed:"
+
+[node name="SeedInput" type="HBoxContainer" parent="MenuPanel/VBoxContainer" unique_id=597602551]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="MenuPanel/VBoxContainer/SeedInput" unique_id=1575903259]
+layout_mode = 2
+placeholder_text = "0"
+
+[node name="RandomSeedButton" type="Button" parent="MenuPanel/VBoxContainer/SeedInput" unique_id=527089766]
+layout_mode = 2
+text = "Roll"
+
+[node name="MapArchetype" type="Label" parent="MenuPanel/VBoxContainer" unique_id=182118276]
+layout_mode = 2
+text = "Map Archetype:"
+
+[node name="PatternOption" type="OptionButton" parent="MenuPanel/VBoxContainer" unique_id=381860281]
+layout_mode = 2
+metadata/_edit_group_ = true
+
+[node name="MapSize" type="Label" parent="MenuPanel/VBoxContainer" unique_id=2002540171]
+layout_mode = 2
+text = "Map Size:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuPanel/VBoxContainer" unique_id=1367196353]
+layout_mode = 2
+
+[node name="WidthLabel" type="Label" parent="MenuPanel/VBoxContainer/HBoxContainer" unique_id=1668444675]
+layout_mode = 2
+text = "Width:"
+
+[node name="WidthSpin" type="SpinBox" parent="MenuPanel/VBoxContainer/HBoxContainer" unique_id=1185948056]
+layout_mode = 2
+min_value = 5.0
+max_value = 200.0
+value = 5.0
+
+[node name="WidthLabel2" type="Label" parent="MenuPanel/VBoxContainer/HBoxContainer" unique_id=1375794818]
+layout_mode = 2
+text = "Height:"
+
+[node name="HeightSpin" type="SpinBox" parent="MenuPanel/VBoxContainer/HBoxContainer" unique_id=1945782752]
+layout_mode = 2
+min_value = 5.0
+max_value = 200.0
+value = 5.0
+
+[node name="Units" type="Label" parent="MenuPanel/VBoxContainer" unique_id=1333621389]
+layout_mode = 2
+text = "Units:"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MenuPanel/VBoxContainer" unique_id=98417612]
+layout_mode = 2
+
+[node name="PlayerUnitsLabel" type="Label" parent="MenuPanel/VBoxContainer/HBoxContainer2" unique_id=1911863758]
+layout_mode = 2
+text = "Player:"
+
+[node name="PlayerUnitsSpin" type="SpinBox" parent="MenuPanel/VBoxContainer/HBoxContainer2" unique_id=1142774980]
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="EnemyUnitsLabel" type="Label" parent="MenuPanel/VBoxContainer/HBoxContainer2" unique_id=1206491360]
+layout_mode = 2
+text = "Enemy:"
+
+[node name="EnemyUnitsSpin" type="SpinBox" parent="MenuPanel/VBoxContainer/HBoxContainer2" unique_id=1100092274]
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="Water" type="Label" parent="MenuPanel/VBoxContainer" unique_id=1724091959]
+layout_mode = 2
+text = "Water tiles:"
+
+[node name="WaterSlider" type="HSlider" parent="MenuPanel/VBoxContainer" unique_id=1591454597]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Trees" type="Label" parent="MenuPanel/VBoxContainer" unique_id=348948789]
+layout_mode = 2
+text = "Trees:"
+
+[node name="TreeSlider" type="HSlider" parent="MenuPanel/VBoxContainer" unique_id=351845451]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Flowers" type="Label" parent="MenuPanel/VBoxContainer" unique_id=2094973795]
+layout_mode = 2
+text = "Flowers:"
+
+[node name="FlowerSlider" type="HSlider" parent="MenuPanel/VBoxContainer" unique_id=917626779]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MenuPanel/VBoxContainer" unique_id=1370917396]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="MenuPanel/VBoxContainer/HBoxContainer3" unique_id=1197476644]
+layout_mode = 2
+text = "Reset to Default"
+
+[node name="GenerateButton" type="Button" parent="MenuPanel/VBoxContainer/HBoxContainer3" unique_id=1222295565]
+layout_mode = 2
+text = "Generate Map"
+
+[node name="StartBattleButton" type="Button" parent="MenuPanel/VBoxContainer/HBoxContainer3" unique_id=1338746200]
+layout_mode = 2
+text = "Start Battle"

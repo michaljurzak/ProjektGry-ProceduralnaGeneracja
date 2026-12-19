@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentItem" format=3 uid="uid://uvtbobqp45ox"]
+
+[ext_resource type="Script" uid="uid://do767xbb0f248" path="res://Scripts/Units/UnitAction.gd" id="1_7q1h8"]
+[ext_resource type="Script" uid="uid://2vel21jb3hcp" path="res://Scripts/Units/Equipment/EquipmentItem.gd" id="2_agyxd"]
+[ext_resource type="Texture2D" uid="uid://dje6ruy01b7vj" path="res://Assets/Sprites/Equipment/HeavyArmoredPants.png" id="3_agyxd"]
+
+[resource]
+script = ExtResource("2_agyxd")
+item_name = "Plate Legs"
+equipment_type = 2
+world_texture = ExtResource("3_agyxd")
+metadata/_custom_type_script = "uid://2vel21jb3hcp"
